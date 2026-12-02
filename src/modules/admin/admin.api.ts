@@ -3,6 +3,8 @@ import type {
   ApiResponse,
   Client,
   Sport,
+  Price,
+  BaseQuota,
   Course,
   CoursePayload,
   Inscription,
@@ -32,6 +34,25 @@ export const updateSport = (id: number, data: { name: string }) =>
 
 export const deleteSport = (id: number) =>
   api.delete<ApiResponse<null>>(`/sports/${id}`)
+
+// Precios
+export const getPrices = (sportId?: number) =>
+  api.get<ApiResponse<Price[]>>('/prices', {
+    params: sportId ? { sportId } : undefined,
+  })
+
+export const createPrice = (data: { value: number; sport: number }) =>
+  api.post<ApiResponse<Price>>('/prices', data)
+
+// Cuota base
+export const getBaseQuotas = () =>
+  api.get<ApiResponse<BaseQuota[]>>('/base-quota')
+
+export const getCurrentBaseQuota = () =>
+  api.get<ApiResponse<BaseQuota>>('/base-quota/current')
+
+export const createBaseQuota = (value: number) =>
+  api.post<ApiResponse<BaseQuota>>('/base-quota', { value })
 
 // Cursos / Dictados
 export const getCourses = (sportId?: number) =>

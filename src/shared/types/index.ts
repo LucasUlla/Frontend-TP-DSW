@@ -29,6 +29,19 @@ export interface Sport {
   name: string
 }
 
+export interface Price {
+  id: number
+  value: number
+  modification_date: string
+  sport: Sport
+}
+
+export interface BaseQuota {
+  id: number
+  value: number
+  creation_date: string
+}
+
 export interface Course {
   id: number
   course_no: number

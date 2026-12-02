@@ -10,6 +10,7 @@ import CoursesSocio from '../modules/socio/CoursesSocio.tsx'
 import InscriptionsSocio from '../modules/socio/InscriptionsSocio.tsx'
 import ListaClientes from '../modules/admin/ListaClientes.tsx'
 import SportsAdmin from '../modules/admin/SportsAdmin.tsx'
+import PricesAdmin from '../modules/admin/PricesAdmin.tsx'
 import CoursesAdmin from '../modules/admin/CoursesAdmin.tsx'
 import InscriptionsAdmin from '../modules/admin/InscriptionsAdmin.tsx'
 
@@ -31,6 +32,7 @@ export default function AppRoutes() {
         <Route path="/admin" element={<MenuAdmin />} />
         <Route path="/admin/clients" element={<ListaClientes />} />
         <Route path="/admin/sports" element={<SportsAdmin />} />
+        <Route path="/admin/prices" element={<PricesAdmin />} />
         <Route path="/admin/courses" element={<CoursesAdmin />} />
         <Route path="/admin/inscriptions" element={<InscriptionsAdmin />} />
       </Route>

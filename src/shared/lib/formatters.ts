@@ -12,6 +12,15 @@ export function capitalize(str: string): string {
     .join(' ')
 }
 
+export function formatCurrency(value: number): string {
+  if (!Number.isFinite(value)) return '—'
+  return value.toLocaleString('es-AR', {
+    style: 'currency',
+    currency: 'ARS',
+    maximumFractionDigits: 2,
+  })
+}
+
 export function formatSchedule(days: string[], startTime: string, endTime: string): string {
   if (!days || days.length === 0) return '—'
   return `${days.join(' y ')} de ${startTime} a ${endTime}`
