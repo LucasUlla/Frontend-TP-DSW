@@ -44,7 +44,7 @@ export default function CourseCard({
             </span>
           )}
           <p className="font-semibold text-gray-900 text-base">
-            Turno #{course.course_no}
+            Curso #{course.course_no}
           </p>
           {isInscribed && showQuota && (
             <span className="text-xs font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">

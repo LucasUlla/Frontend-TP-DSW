@@ -1,18 +1,19 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useAuthStore } from '../auth/authStore'
-import { getCourses, getInscriptionsByClient, createInscription, deleteInscription } from './socio.api'
+import { getCourses, getInscriptionsByClient, createInscription, deleteInscription, getSports } from './socio.api'
 import { getApiErrorMessage } from '../../shared/lib/api.Error'
-import { capitalize } from '../../shared/lib/formatters'
+import { capitalize, formatCurrency } from '../../shared/lib/formatters'
 import SocioHeader from '../../shared/components/SocioHeader'
 import SearchInput from '../../shared/components/SearchInput'
 import ErrorBanner from '../../shared/components/ErrorBanner'
 import CourseCard from './components/CourseCard'
-import type { Course, Inscription } from '../../shared/types'
+import type { Course, Inscription, Sport } from '../../shared/types'
 
 export default function CoursesSocio() {
   const { client } = useAuthStore()
 
   const [courses, setCourses] = useState<Course[]>([])
+  const [sports, setSports] = useState<Sport[]>([])
   const [myInscriptions, setMyInscriptions] = useState<Inscription[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -24,8 +25,8 @@ export default function CoursesSocio() {
     if (!client?.id) return
     let ignore = false
 
-    Promise.allSettled([getCourses(), getInscriptionsByClient(client.id)]).then(
-      ([coursesRes, inscRes]) => {
+    Promise.allSettled([getCourses(), getInscriptionsByClient(client.id), getSports()]).then(
+      ([coursesRes, inscRes, sportsRes]) => {
         if (ignore) return
 
         if (coursesRes.status === 'fulfilled') {
@@ -36,6 +37,10 @@ export default function CoursesSocio() {
 
         if (inscRes.status === 'fulfilled') {
           setMyInscriptions(inscRes.value.data.data || [])
+        }
+
+        if (sportsRes.status === 'fulfilled') {
+          setSports(sportsRes.value.data.data || [])
         }
 
         setLoading(false)
@@ -51,6 +56,16 @@ export default function CoursesSocio() {
     () => new Set(myInscriptions.map((i) => i.course?.id)),
     [myInscriptions]
   )
+
+  const priceBySportId = useMemo(() => {
+    const map = new Map<number, number>()
+    sports.forEach((sport) => {
+      if (sport.currentPrice) {
+        map.set(sport.id, sport.currentPrice.value)
+      }
+    })
+    return map
+  }, [sports])
 
   const groupedBySport = useMemo(() => {
     const q = search.toLowerCase()
@@ -129,25 +144,39 @@ export default function CoursesSocio() {
 
         {!loading &&
           !error &&
-          Array.from(groupedBySport.entries()).map(([sportName, sportCourses]) => (
-            <section key={sportName} className="space-y-3">
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-400 px-1">
-                {capitalize(sportName)}
-              </h2>
+          Array.from(groupedBySport.entries()).map(([sportName, sportCourses]) => {
+            const sportId = sportCourses[0]?.sport?.id
+            const price = sportId !== undefined ? priceBySportId.get(sportId) : undefined
 
-              {sportCourses.map((course) => (
-                <CourseCard
-                  key={course.id}
-                  course={course}
-                  isInscribed={inscribedCourseIds.has(course.id)}
-                  isActing={actionLoading === course.id}
-                  showQuota={true}
-                  onSubscribe={handleInscribirse}
-                  onUnsubscribe={handleDesinscribirse}
-                />
-              ))}
-            </section>
-          ))}
+            return (
+              <section key={sportName} className="space-y-3">
+                <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-400 px-1 flex items-center justify-between gap-3">
+                  <span>{capitalize(sportName)}</span>
+                  {price !== undefined ? (
+                    <span className="normal-case tracking-normal font-semibold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full">
+                      {formatCurrency(price)}
+                    </span>
+                  ) : (
+                    <span className="normal-case tracking-normal font-medium text-gray-400 bg-gray-100 px-2.5 py-1 rounded-full">
+                      Sin precio
+                    </span>
+                  )}
+                </h2>
+
+                {sportCourses.map((course) => (
+                  <CourseCard
+                    key={course.id}
+                    course={course}
+                    isInscribed={inscribedCourseIds.has(course.id)}
+                    isActing={actionLoading === course.id}
+                    showQuota={true}
+                    onSubscribe={handleInscribirse}
+                    onUnsubscribe={handleDesinscribirse}
+                  />
+                ))}
+              </section>
+            )
+          })}
       </main>
     </div>
   )

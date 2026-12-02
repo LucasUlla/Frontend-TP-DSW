@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { getSports, createSport, updateSport, deleteSport } from './admin.api'
 import { getApiErrorMessage } from '../../shared/lib/api.Error'
-import { capitalize } from '../../shared/lib/formatters'
+import { capitalize, formatCurrency } from '../../shared/lib/formatters'
 import { SVG_XMLNS } from '../../shared/constants'
 import AdminHeader from '../../shared/components/AdminHeader'
 import SuccessBanner from '../../shared/components/SucessBanner'
@@ -65,12 +65,14 @@ export default function SportsAdmin() {
     if (editingSport) {
       const res = await updateSport(editingSport.id, { name })
       const updated = res.data.data
-      setSports((prev) => prev.map((s) => (s.id === editingSport.id ? updated : s)))
+      setSports((prev) =>
+        prev.map((s) => (s.id === editingSport.id ? { ...s, ...updated } : s))
+      )
       setEditingSport(null)
       setSuccessMessage(`El deporte "${capitalize(updated.name)}" fue actualizado con éxito.`)
     } else {
       const res = await createSport({ name })
-      const newSport = res.data.data
+      const newSport: Sport = { ...res.data.data, currentPrice: null }
       setSports((prev) => [...prev, newSport])
       setIsCreateOpen(false)
       setSuccessMessage(`El deporte "${capitalize(newSport.name)}" fue creado con éxito.`)
@@ -192,6 +194,7 @@ export default function SportsAdmin() {
                   <tr>
                     <th className="px-6 py-3.5 w-24">ID</th>
                     <th className="px-6 py-3.5">Nombre del Deporte</th>
+                    <th className="px-6 py-3.5">Precio Actual</th>
                     <th className="px-6 py-3.5 text-right">Acciones</th>
                   </tr>
                 </thead>
@@ -211,6 +214,18 @@ export default function SportsAdmin() {
                             {capitalize(sport.name)}
                           </span>
                         </div>
+                      </td>
+
+                      <td className="px-6 py-4">
+                        {sport.currentPrice ? (
+                          <span className="font-semibold text-gray-900">
+                            {formatCurrency(sport.currentPrice.value)}
+                          </span>
+                        ) : (
+                          <span className="text-xs font-medium text-gray-400 bg-gray-100 px-2 py-1 rounded-md">
+                            Sin precio
+                          </span>
+                        )}
                       </td>
 
                       <td className="px-6 py-4 text-right whitespace-nowrap">

@@ -24,16 +24,23 @@ export interface Client {
   address?: string
 }
 
+/*export interface currentPrice{
+  id: number
+  value: number
+  modification_date: string
+}*/
+
 export interface Sport {
   id: number
   name: string
+  currentPrice?: Price | null
 }
 
 export interface Price {
   id: number
   value: number
   modification_date: string
-  sport: Sport
+  sport: Sport //number tambien??
 }
 
 export interface BaseQuota {

@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import { getSports } from './socio.api'
-import { capitalize } from '../../shared/lib/formatters'
+import { capitalize, formatCurrency } from '../../shared/lib/formatters'
 import SocioHeader from '../../shared/components/SocioHeader'
 import SearchInput from '../../shared/components/SearchInput'
 import type { Sport } from '../../shared/types'
@@ -66,11 +66,24 @@ export default function SportsSocio() {
             {filteredSports.map((sport) => (
               <div
                 key={sport.id}
-                className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm flex items-center justify-between"
+                className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm flex items-center justify-between gap-4"
               >
                 <span className="font-semibold text-gray-900 text-base">
                   {capitalize(sport.name)}
                 </span>
+
+                <div className="text-right shrink-0">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+                    Precio Mensual
+                  </span>
+                  {sport.currentPrice ? (
+                    <span className="font-semibold text-blue-700">
+                      {formatCurrency(sport.currentPrice.value)}
+                    </span>
+                  ) : (
+                    <span className="text-sm text-gray-400">Sin precio</span>
+                  )}
+                </div>
               </div>
             ))}
           </div>
