@@ -81,6 +81,17 @@ export interface Inscription {
   insc_date?: string
 }
 
+export interface FeeDetail {
+  concept: string
+  amount: number
+}
+
+export interface FeeGenerationResult {
+  clientId: number
+  status: 'created' | 'skipped'
+  reason?: string
+}
+
 export interface Fee {
   id: number
   client: Client | number
@@ -90,6 +101,7 @@ export interface Fee {
   total: number
   paid: boolean
   generated_at?: string
+  details?: FeeDetail[] | null
 }
 
 export interface ApiResponse<T> {

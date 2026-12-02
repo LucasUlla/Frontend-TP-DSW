@@ -8,10 +8,12 @@ import ProfileSocio from '../modules/socio/ProfileSocio.tsx'
 import SportsSocio from '../modules/socio/SportsSocio.tsx'
 import CoursesSocio from '../modules/socio/CoursesSocio.tsx'
 import InscriptionsSocio from '../modules/socio/InscriptionsSocio.tsx'
+import FeesSocio from '../modules/socio/FeesSocio.tsx'
 import ListaClientes from '../modules/admin/ListaClientes.tsx'
 import SportsAdmin from '../modules/admin/SportsAdmin.tsx'
 import PricesAdmin from '../modules/admin/PricesAdmin.tsx'
 import CoursesAdmin from '../modules/admin/CoursesAdmin.tsx'
+import FeesAdmin from '../modules/admin/FeesAdmin.tsx'
 import InscriptionsAdmin from '../modules/admin/InscriptionsAdmin.tsx'
 
 export default function AppRoutes() {
@@ -26,6 +28,7 @@ export default function AppRoutes() {
         <Route path="/socio/sports" element={<SportsSocio />} />
         <Route path="/socio/courses" element={<CoursesSocio />} />
         <Route path="/socio/inscriptions" element={<InscriptionsSocio />} />
+        <Route path="/socio/fees" element={<FeesSocio />} />
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={['Admin']} />}>
@@ -34,6 +37,7 @@ export default function AppRoutes() {
         <Route path="/admin/sports" element={<SportsAdmin />} />
         <Route path="/admin/prices" element={<PricesAdmin />} />
         <Route path="/admin/courses" element={<CoursesAdmin />} />
+        <Route path="/admin/fees" element={<FeesAdmin />} />
         <Route path="/admin/inscriptions" element={<InscriptionsAdmin />} />
       </Route>
 

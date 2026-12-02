@@ -8,6 +8,8 @@ import type {
   Course,
   CoursePayload,
   Inscription,
+  Fee,
+  FeeGenerationResult,
 } from '../../shared/types'
 
 export const getClients = (params?: { name?: string; doc?: string }) =>
@@ -81,3 +83,15 @@ export const createInscriptionAdmin = (courseId: number, clientId: number) =>
 
 export const deleteInscriptionAdmin = (courseId: number, clientId: number) =>
   api.delete<ApiResponse<null>>(`/inscriptions/${courseId}/${clientId}`)
+
+// Cuotas
+export const getFees = (params?: { period?: string; clientId?: number }) =>
+  api.get<ApiResponse<Fee[]>>('/fees', { params })
+
+export const generateFees = (period: string) =>
+  api.post<ApiResponse<FeeGenerationResult[]>>('/fees/generate', null, {
+    params: { period },
+  })
+
+export const updateFeePaid = (id: number, paid: boolean) =>
+  api.patch<ApiResponse<{ id: number; paid: boolean }>>(`/fees/${id}`, { paid })
